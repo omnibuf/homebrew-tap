@@ -4,26 +4,26 @@
 class ProtocGenOmnibufGo < Formula
   desc "Protocol Buffers compiler plugin for the OmniBuf Go implementation"
   homepage "https://omnibuf.com/go"
-  version "0.2.17"
+  version "0.2.19"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/omnibuf/omnibuf-go/releases/download/v0.2.17/protoc-gen-omnibuf-go-darwin-arm64.tar.gz"
-      sha256 "b69e49f9a30debdf47c260874b8ac04c604d865d413dd77bfb56bee64fc55d78"
+      url "https://github.com/omnibuf/omnibuf-go/releases/download/v0.2.19/protoc-gen-omnibuf-go-darwin-arm64.tar.gz"
+      sha256 "7668995c761a517bcaedc2b0ac94b7ceb6e0331c2f56cc0aeada801afa6b9ee9"
     else
-      url "https://github.com/omnibuf/omnibuf-go/releases/download/v0.2.17/protoc-gen-omnibuf-go-darwin-amd64.tar.gz"
-      sha256 "86e9770b8bc32e586af6a4194c4701202c3e5c13ff182abf5126d1d5ffbb1f3d"
+      url "https://github.com/omnibuf/omnibuf-go/releases/download/v0.2.19/protoc-gen-omnibuf-go-darwin-amd64.tar.gz"
+      sha256 "aeae068287103b4d996225eddace30a55f394c8901158d1f094966559da6f110"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/omnibuf/omnibuf-go/releases/download/v0.2.17/protoc-gen-omnibuf-go-linux-arm64.tar.gz"
-      sha256 "495fa6ade280576d1a9017df84a3f43a68af61e540828871059d8837a0eba355"
+      url "https://github.com/omnibuf/omnibuf-go/releases/download/v0.2.19/protoc-gen-omnibuf-go-linux-arm64.tar.gz"
+      sha256 "acf198692936a287a3612da7ea24725f8a190c8c88e88aa3ff86d8360007e8d9"
     else
-      url "https://github.com/omnibuf/omnibuf-go/releases/download/v0.2.17/protoc-gen-omnibuf-go-linux-amd64.tar.gz"
-      sha256 "a0b5c4b1ab46a8df3b4aaab6f2bc96d069c1dee5fc96e4fba031d394070071ce"
+      url "https://github.com/omnibuf/omnibuf-go/releases/download/v0.2.19/protoc-gen-omnibuf-go-linux-amd64.tar.gz"
+      sha256 "efb1933a41bb59aac8ae15c5bc309ea485185ee060a6d56863f4d7a224386579"
     end
   end
 
