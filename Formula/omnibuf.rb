@@ -4,26 +4,26 @@
 class Omnibuf < Formula
   desc "Fast, jq-style CLI and conformance runner for OmniBuf binary packets"
   homepage "https://omnibuf.com"
-  version "0.1.7"
+  version "0.1.8"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/omnibuf/omnibuf-cli/releases/download/v0.1.7/omnibuf-darwin-arm64.tar.gz"
-      sha256 "dc312a4fe5a3d5803dd90a4147f2199812514dc09dc6e20a3461d699fa1f6e4c"
+      url "https://github.com/omnibuf/omnibuf-cli/releases/download/v0.1.8/omnibuf-darwin-arm64.tar.gz"
+      sha256 "bebf85a7d79f415bb68cd24de25006674e8eba04927d05b65576b634ebe1758b"
     else
-      url "https://github.com/omnibuf/omnibuf-cli/releases/download/v0.1.7/omnibuf-darwin-amd64.tar.gz"
-      sha256 "3199d2adc5b970dfe5b1befc2226f7c83913ae34a27a521c3c73fa71c5700f6f"
+      url "https://github.com/omnibuf/omnibuf-cli/releases/download/v0.1.8/omnibuf-darwin-amd64.tar.gz"
+      sha256 "597f6c9e8928ca4cf8151618b615a9d8dfcf1a2b1185dad2215d4d5a4f8169b8"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/omnibuf/omnibuf-cli/releases/download/v0.1.7/omnibuf-linux-arm64.tar.gz"
-      sha256 "07a2c3d2b1ffa4931dc875abc7f07e0156a9fbd8f2da7136a796f8909e80dcb5"
+      url "https://github.com/omnibuf/omnibuf-cli/releases/download/v0.1.8/omnibuf-linux-arm64.tar.gz"
+      sha256 "081b0dacbf6084798a40191f61319040ce760d711a6a131a3382436b1b04f7cc"
     else
-      url "https://github.com/omnibuf/omnibuf-cli/releases/download/v0.1.7/omnibuf-linux-amd64.tar.gz"
-      sha256 "b8e252f45ab530dfc4c1dd7e89a3e4d89db22e1808e5f96b85f26749531bb203"
+      url "https://github.com/omnibuf/omnibuf-cli/releases/download/v0.1.8/omnibuf-linux-amd64.tar.gz"
+      sha256 "5b523491e9c405cc68bb14cfe6f67ab3fba85402fed1348347a138520b454775"
     end
   end
 
