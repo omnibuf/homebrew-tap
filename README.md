@@ -12,6 +12,9 @@ Homebrew tap (`omnibuf/tap`) distributing the [OmniBuf](https://omnibuf.com) CLI
 # OmniBuf CLI inspector and conformance runner
 brew install omnibuf/tap/omnibuf
 
+# Loadable SQLite extension (lib/omnibuf.dylib or lib/omnibuf.so)
+brew install omnibuf/tap/omnibuf-sqlite
+
 # Go protoc / buf code generator plugin
 brew install omnibuf/tap/protoc-gen-omnibuf-go
 
@@ -23,7 +26,7 @@ brew install omnibuf/tap/protoc-gen-omnibuf-nano
 
 ```bash
 brew update
-brew upgrade omnibuf protoc-gen-omnibuf-go protoc-gen-omnibuf-nano
+brew upgrade omnibuf omnibuf-sqlite protoc-gen-omnibuf-go protoc-gen-omnibuf-nano
 ```
 
 ## Formulas
@@ -31,6 +34,7 @@ brew upgrade omnibuf protoc-gen-omnibuf-go protoc-gen-omnibuf-nano
 | Formula | Binary | Source |
 | :--- | :--- | :--- |
 | `omnibuf` | `omnibuf` | [`omnibuf/omnibuf-cli`](https://github.com/omnibuf/omnibuf-cli) |
+| `omnibuf-sqlite` | `lib/omnibuf.{dylib,so}` | [`omnibuf/omnibuf-sqlite`](https://github.com/omnibuf/omnibuf-sqlite) |
 | `protoc-gen-omnibuf-go` | `protoc-gen-omnibuf-go` | [`omnibuf/omnibuf-go`](https://github.com/omnibuf/omnibuf-go) |
 | `protoc-gen-omnibuf-nano` | `protoc-gen-omnibuf-nano` | [`omnibuf/omnibuf-nano`](https://github.com/omnibuf/omnibuf-nano) |
 

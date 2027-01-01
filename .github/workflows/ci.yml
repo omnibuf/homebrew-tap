@@ -39,6 +39,8 @@ jobs:
           brew tap omnibuf/tap "$GITHUB_WORKSPACE"
           retry brew install --verbose omnibuf/tap/omnibuf
           retry brew test omnibuf/tap/omnibuf
+          retry brew install --verbose omnibuf/tap/omnibuf-sqlite
+          retry brew test omnibuf/tap/omnibuf-sqlite
           retry brew install --verbose omnibuf/tap/protoc-gen-omnibuf-go
           retry brew test omnibuf/tap/protoc-gen-omnibuf-go
           retry brew install --verbose omnibuf/tap/protoc-gen-omnibuf-nano

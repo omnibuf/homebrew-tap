@@ -15,6 +15,12 @@ import urllib.request
 from pathlib import Path
 
 EXPECTED_TARGETS = ("darwin-arm64", "darwin-amd64", "linux-arm64", "linux-amd64")
+FORMULA_TARGETS = {
+    "omnibuf-sqlite": ("darwin-arm64", "linux-arm64", "linux-amd64"),
+}
+SHARED_LIB_FORMULAS = {
+    "omnibuf-sqlite": ("omnibuf.dylib", "omnibuf.so"),
+}
 
 PAIR_RE = re.compile(
     r'url\s+"([^"]+)"\s*\n\s*sha256\s+"([0-9a-fA-F]{64})"',
@@ -95,11 +101,13 @@ def verify_formula(formula_path: Path) -> None:
         raise RuntimeError(f"{formula_path}: missing version declaration")
     version = version_match.group(1)
     expected_bin = formula_path.stem
+    expected_targets = FORMULA_TARGETS.get(formula_path.stem, EXPECTED_TARGETS)
+    shared_libs = SHARED_LIB_FORMULAS.get(formula_path.stem)
 
     pairs = PAIR_RE.findall(text)
-    if len(pairs) != len(EXPECTED_TARGETS):
+    if len(pairs) != len(expected_targets):
         raise RuntimeError(
-            f"{formula_path}: expected {len(EXPECTED_TARGETS)} url/sha256 pairs, found {len(pairs)}"
+            f"{formula_path}: expected {len(expected_targets)} url/sha256 pairs, found {len(pairs)}"
         )
 
     seen_targets: set[str] = set()
@@ -117,18 +125,24 @@ def verify_formula(formula_path: Path) -> None:
                 f"{formula_path} ({target}): sha256 mismatch: expected {expected_sha.lower()}, got {actual_sha}"
             )
 
+        member_name = (
+            (shared_libs[0] if target.startswith("darwin-") else shared_libs[1])
+            if shared_libs
+            else expected_bin
+        )
+
         with tarfile.open(fileobj=io.BytesIO(archive_bytes), mode="r:gz") as tf:
             members = [m for m in tf.getmembers() if m.isfile()]
             bin_member = next(
-                (m for m in members if Path(m.name).name == expected_bin),
+                (m for m in members if Path(m.name).name == member_name),
                 None,
             )
             if bin_member is None:
                 names = [m.name for m in members]
                 raise RuntimeError(
-                    f"{formula_path} ({target}): expected binary '{expected_bin}' not found in archive ({names})"
+                    f"{formula_path} ({target}): expected artifact '{member_name}' not found in archive ({names})"
                 )
-            if (bin_member.mode & 0o111) == 0:
+            if not shared_libs and (bin_member.mode & 0o111) == 0:
                 raise RuntimeError(
                     f"{formula_path} ({target}): binary '{bin_member.name}' is not executable (mode {oct(bin_member.mode)})"
                 )
@@ -139,7 +153,7 @@ def verify_formula(formula_path: Path) -> None:
 
         print(f"OK  {formula_path.name} {version} [{target}] ({len(archive_bytes)} bytes)")
 
-    missing = set(EXPECTED_TARGETS) - seen_targets
+    missing = set(expected_targets) - seen_targets
     if missing:
         raise RuntimeError(f"{formula_path}: missing targets: {sorted(missing)}")
 
@@ -149,9 +163,11 @@ def main() -> int:
     formulas = sorted((root / "Formula").glob("*.rb"))
     if not formulas:
         raise RuntimeError("no formulas found under Formula/")
+    total = 0
     for formula in formulas:
         verify_formula(formula)
-    print(f"Verified {len(formulas) * len(EXPECTED_TARGETS)} release artifacts across {len(formulas)} formulas.")
+        total += len(FORMULA_TARGETS.get(formula.stem, EXPECTED_TARGETS))
+    print(f"Verified {total} release artifacts across {len(formulas)} formulas.")
     return 0
 
 

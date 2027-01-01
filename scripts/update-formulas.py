@@ -12,6 +12,7 @@ from pathlib import Path
 
 FORMULAS = [
     ("Formula/omnibuf.rb", "omnibuf/omnibuf-cli"),
+    ("Formula/omnibuf-sqlite.rb", "omnibuf/omnibuf-sqlite"),
     ("Formula/protoc-gen-omnibuf-go.rb", "omnibuf/omnibuf-go"),
     ("Formula/protoc-gen-omnibuf-nano.rb", "omnibuf/omnibuf-nano"),
 ]
