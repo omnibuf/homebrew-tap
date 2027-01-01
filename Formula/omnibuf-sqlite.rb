@@ -3,25 +3,25 @@
 
 class OmnibufSqlite < Formula
   desc "Zero-dependency loadable SQLite extension for OmniBuf v1 binary columns"
-  homepage "https://omnibuf.com/tooling/databases"
-  version "0.1.0"
+  homepage "https://omnibuf.com/sqlite"
+  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/omnibuf/omnibuf-sqlite/releases/download/v0.1.0/omnibuf-sqlite-darwin-arm64.tar.gz"
-      sha256 "266e83bdf343cc0c733b65b87999632badb9e9aca3008799230d1f1e0093a406"
+      url "https://github.com/omnibuf/omnibuf-sqlite/releases/download/v0.1.1/omnibuf-sqlite-darwin-arm64.tar.gz"
+      sha256 "399df2a1bf96c2eea5a4383ad4aee4955e644c767213630e81c1219dc1cd1612"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/omnibuf/omnibuf-sqlite/releases/download/v0.1.0/omnibuf-sqlite-linux-arm64.tar.gz"
-      sha256 "ce75634de1b5dd95a1b115110e4c6050e782c0d692f72f6c8c9304a8cdc0e77d"
+      url "https://github.com/omnibuf/omnibuf-sqlite/releases/download/v0.1.1/omnibuf-sqlite-linux-arm64.tar.gz"
+      sha256 "f285aa7b2cf47ec65083d24294ad0d79089689f88f46fb4d0a64f5d5bef7c260"
     end
     on_intel do
-      url "https://github.com/omnibuf/omnibuf-sqlite/releases/download/v0.1.0/omnibuf-sqlite-linux-amd64.tar.gz"
-      sha256 "7a62a3ec28b5a65ff645d061956f0efd47058e7dee412cd24d5d1ac3db15b987"
+      url "https://github.com/omnibuf/omnibuf-sqlite/releases/download/v0.1.1/omnibuf-sqlite-linux-amd64.tar.gz"
+      sha256 "8a3198f5735166fa29dc10435cfcfba17aad350680f8ee3c53e0f2d81eebdfa7"
     end
   end
 
