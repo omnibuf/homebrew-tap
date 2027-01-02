@@ -4,26 +4,26 @@
 class ProtocGenOmnibufNano < Formula
   desc "Protocol Buffers compiler plugin for the OmniBuf Nano C99 embedded runtime"
   homepage "https://omnibuf.com/nano"
-  version "0.1.7"
+  version "0.1.8"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/omnibuf/omnibuf-nano/releases/download/v0.1.7/protoc-gen-omnibuf-nano-darwin-arm64.tar.gz"
-      sha256 "382c789caeeac8da0afb23ad544d53c95bf154c285d318301bdfa1eb33457e0a"
+      url "https://github.com/omnibuf/omnibuf-nano/releases/download/v0.1.8/protoc-gen-omnibuf-nano-darwin-arm64.tar.gz"
+      sha256 "6542ee55310bd413005386ded4a227680a16cca7b94b74ca32b7a756601cfc62"
     else
-      url "https://github.com/omnibuf/omnibuf-nano/releases/download/v0.1.7/protoc-gen-omnibuf-nano-darwin-amd64.tar.gz"
-      sha256 "451f8958e6508f07fa221831270fbef6354cada05be0da2bb53cf48d2c66bed4"
+      url "https://github.com/omnibuf/omnibuf-nano/releases/download/v0.1.8/protoc-gen-omnibuf-nano-darwin-amd64.tar.gz"
+      sha256 "9cdebd468df059989ea38c6a51616ab5d82c39a9861064e5b5d7d0900a906611"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/omnibuf/omnibuf-nano/releases/download/v0.1.7/protoc-gen-omnibuf-nano-linux-arm64.tar.gz"
-      sha256 "0466703f246ae98c49656720eb8245716336994cfca2fad25fbd1b97bd008ae4"
+      url "https://github.com/omnibuf/omnibuf-nano/releases/download/v0.1.8/protoc-gen-omnibuf-nano-linux-arm64.tar.gz"
+      sha256 "f4a1450c453d73aca61992f27471fe9cb0c32dbd1de78e67f1ca2c4251afbc71"
     else
-      url "https://github.com/omnibuf/omnibuf-nano/releases/download/v0.1.7/protoc-gen-omnibuf-nano-linux-amd64.tar.gz"
-      sha256 "2277549f32c0e5508f8b6422a359bf58900e7295bc78a8b54bed60133bfcdab2"
+      url "https://github.com/omnibuf/omnibuf-nano/releases/download/v0.1.8/protoc-gen-omnibuf-nano-linux-amd64.tar.gz"
+      sha256 "e929fd9c511714f229c56efe4d6182895db5ad3b397b5755fd611f12beed70f1"
     end
   end
 
